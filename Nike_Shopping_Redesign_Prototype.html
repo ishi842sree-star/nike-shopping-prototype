@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nike Shopping Redesign — CSE 463 Prototype</title>
+<style>
+:root{--ink:#171717;--muted:#666;--line:#ddd;--bg:#f5f5f5;--accent:#d8ff00;--danger:#b42318;--green:#18794e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;font-size:24px;letter-spacing:-2px}.nav{display:flex;gap:20px;font-size:13px}.bag{font-weight:700}
+main{max-width:1120px;margin:28px auto;padding:0 20px}.step{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;margin-bottom:10px}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:22px;margin:0 0 10px}p{color:#444}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}.shoe{background:linear-gradient(135deg,#eee,#fafafa);border-radius:12px;min-height:320px;display:grid;place-items:center;padding:20px}
+.shoe svg{width:100%;max-width:480px}.muted{color:var(--muted)}.price{font-size:24px;font-weight:800;margin:12px 0}
+.pill{display:inline-block;background:#f1f1f1;border-radius:30px;padding:5px 10px;font-size:12px;margin:4px 4px 4px 0}
+button{border:0;border-radius:28px;padding:13px 20px;font-weight:700;cursor:pointer;background:#171717;color:#fff}
+button.secondary{background:#fff;color:#171717;border:1px solid #aaa}button.accent{background:var(--accent);color:#111}
+button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+label{display:block;font-weight:700;margin:15px 0 7px}input,select{width:100%;padding:13px;border:1px solid #999;border-radius:8px;font:inherit;background:white}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.size{background:#fff;color:#111;border:1px solid #bbb;border-radius:8px;padding:11px 4px}.size.selected{background:#171717;color:#fff;border:2px solid #171717}
+.notice{padding:13px 15px;border-radius:8px;background:#f1f1f1;margin:12px 0}.error{background:#fff0ef;border:1px solid #e5a09a;color:var(--danger)}.success{background:#eaf7ef;border:1px solid #a4d4b5;color:var(--green)}
+.row{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #eee}.row strong{white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.state{display:none}.state.active{display:block}
+footer{max-width:1120px;margin:30px auto;padding:0 20px 40px;color:#777;font-size:12px}
+.small{font-size:12px}.state-tag{float:right;font-size:11px;color:#666;border:1px solid #ccc;padding:4px 8px;border-radius:20px}
+@media(max-width:700px){.grid,.two{grid-template-columns:1fr}.nav{display:none}.sizes{grid-template-columns:repeat(4,1fr)}h1{font-size:28px}}
+</style></head>
+<body>
+<header><div class="logo">NIKE</div><div class="nav"><span>New & Featured</span><span>Men</span><span>Women</span><span>Running</span><span>Sale</span></div><div class="bag">Bag <span id="bagCount">0</span></div></header>
+<main>
+<section id="S1" class="state active">
+<div class="step">S1 · FIND A PRODUCT <span class="state-tag">1 of 7</span></div>
+<h1>Running shoes for everyday miles.</h1><p>Browse a focused selection and compare price, type, and fit before choosing.</p>
+<div class="panel">
+<div class="two"><div><label for="search">Search</label><input id="search" value="road running shoes" aria-label="Search products"></div><div><label for="filter">Category</label><select id="filter"><option>Road running</option><option>Trail running</option><option>Walking</option></select></div></div>
+<div class="grid" style="margin-top:20px">
+<div class="shoe"><svg viewBox="0 0 520 300" role="img" aria-label="Illustration of a black running shoe"><path d="M65 190 Q125 185 170 135 L220 100 Q248 90 270 120 L330 165 Q385 190 445 190 Q470 195 468 222 L455 240 L80 240 Q45 232 65 190Z" fill="#222"/><path d="M80 225 Q200 235 300 222 Q400 214 460 224 L450 245 L82 245 Q65 240 80 225Z" fill="#fff" stroke="#bbb" stroke-width="5"/><path d="M185 145 L260 160 M195 130 L270 148 M210 115 L280 138" stroke="#aaa" stroke-width="7" stroke-linecap="round"/><path d="M325 170 Q365 190 420 194" stroke="#888" stroke-width="7" fill="none"/></svg></div>
+<div><span class="pill">Highly rated</span><span class="pill">Road running</span><h2>Nike Journey Run</h2><div class="muted">Men’s Road Running Shoes</div><div class="price">$95.00</div><p>Black / Anthracite / White</p><p class="small">Cushioned ride · Engineered mesh upper · Rubber outsole</p><button class="accent" onclick="go('S2')">View product</button></div></div>
+</div></section>
+
+<section id="S2" class="state">
+<div class="step">S2 · INSPECT PRODUCT <span class="state-tag">2 of 7</span></div><h1>Nike Journey Run</h1><p>Check the product details and fit information before selecting a size.</p>
+<div class="panel grid"><div class="shoe"><svg viewBox="0 0 520 300" role="img" aria-label="Black running shoe illustration"><path d="M65 190 Q125 185 170 135 L220 100 Q248 90 270 120 L330 165 Q385 190 445 190 Q470 195 468 222 L455 240 L80 240 Q45 232 65 190Z" fill="#222"/><path d="M80 225 Q200 235 300 222 Q400 214 460 224 L450 245 L82 245 Q65 240 80 225Z" fill="#fff" stroke="#bbb" stroke-width="5"/><path d="M185 145 L260 160 M195 130 L270 148 M210 115 L280 138" stroke="#aaa" stroke-width="7" stroke-linecap="round"/></svg></div>
+<div><span class="pill">Black / Anthracite / White</span><div class="price">$95.00</div><p>Made for road running with a breathable engineered mesh upper, extra cushioning, and rubber traction.</p><p><strong>What reviewers say:</strong> Fit is mostly true to size; some reviewers suggest sizing up for wider feet or extra room.</p><p class="small">Style FN0228-001 · Product details and price based on Nike.com listing.</p><div class="actions"><button class="accent" onclick="go('S3')">Choose size</button><button class="secondary" onclick="go('S1')">Back to results</button></div></div></div></section>
+
+<section id="S3" class="state">
+<div class="step">S3 · SELECT OPTIONS <span class="state-tag">3 of 7</span></div><h1>Choose your size</h1><div class="panel"><p>Selected product: <strong>Nike Journey Run · Black/Anthracite/White · $95.00</strong></p><label>Men’s US size</label><div class="sizes" id="sizes"></div><div class="notice" id="sizeHelp">Select a size to continue. Your choice will appear in the bag and review.</div><div class="actions"><button class="accent" id="addBtn" disabled onclick="addToBag()">Add to bag</button><button class="secondary" onclick="go('S2')">Back to product</button></div></div></section>
+
+<section id="S4" class="state">
+<div class="step">S4 · REVIEW BAG <span class="state-tag">4 of 7</span></div><h1>Your bag</h1><div class="panel grid"><div><h2>Nike Journey Run</h2><p>Men’s Road Running Shoes</p><p>Black / Anthracite / White</p><p>Size: <strong id="bagSize"></strong> · Qty: 1</p><button class="secondary" onclick="go('S3')">Edit size</button></div><div><div class="row"><span>Subtotal</span><strong>$95.00</strong></div><div class="row"><span>Shipping</span><strong>Calculated at checkout</strong></div><div class="row"><span>Estimated tax</span><strong>At checkout</strong></div><div class="row"><strong>Current subtotal</strong><strong>$95.00</strong></div><p class="small muted">No payment has been taken. Shipping and tax are estimates until checkout.</p><button class="accent" onclick="go('S5')">Continue to checkout</button></div></div></section>
+
+<section id="S5" class="state">
+<div class="step">S5 · CHECKOUT + RECOVERY <span class="state-tag">5 of 7</span></div><h1>Delivery details</h1><p>Enter fictional information. This prototype does not submit personal or payment data.</p>
+<div class="panel"><div class="two"><div><label>First name</label><input id="first" value="Alex"></div><div><label>Last name</label><input id="last" value="Taylor"></div></div><label>Email</label><input id="email" value="alex@example.com"><label>Street address</label><input id="address" value="123 Sample Street"><div class="two"><div><label>City</label><input id="city" value="Tempe"></div><div><label>ZIP code</label><input id="zip" value="85" aria-describedby="zipError"></div></div>
+<div id="zipError" class="notice error" role="alert">ZIP code must contain 5 digits. Please correct it to continue. Your other entries and selected shoe size are saved.</div>
+<div class="actions"><button class="accent" onclick="validateZip()">Continue to review</button><button class="secondary" onclick="go('S4')">Back to bag</button></div></div></section>
+
+<section id="S6" class="state">
+<div class="step">S6 · FINAL REVIEW <span class="state-tag">6 of 7</span></div><h1>Review your order</h1><div class="panel grid"><div><h2>Delivery</h2><p id="reviewName"></p><p id="reviewAddress"></p><p id="reviewEmail"></p><button class="secondary" onclick="go('S5')">Edit delivery</button><h2 style="margin-top:25px">Item</h2><p>Nike Journey Run · Black/Anthracite/White</p><p>Men’s US size <strong id="reviewSize"></strong> · Qty 1</p><button class="secondary" onclick="go('S3')">Change size</button></div><div><div class="row"><span>Subtotal</span><strong>$95.00</strong></div><div class="row"><span>Shipping (simulated)</span><strong>$5.00</strong></div><div class="row"><span>Estimated tax (simulated)</span><strong>$7.60</strong></div><div class="row"><strong>Total</strong><strong>$107.60</strong></div><p class="small muted">Fictional checkout values. No charge will occur.</p><button class="accent" onclick="go('S7')">Place simulated order</button></div></div></section>
+
+<section id="S7" class="state">
+<div class="step">S7 · COMPLETION <span class="state-tag">7 of 7</span></div><div class="panel"><div class="notice success">✓ Simulated order complete</div><h1>Thanks, Alex!</h1><p>Your practice order <strong>#NR-463-1022</strong> is confirmed in this prototype.</p><div class="row"><span>Nike Journey Run · Size <span id="doneSize"></span></span><strong>$95.00</strong></div><div class="row"><span>Total (simulated)</span><strong>$107.60</strong></div><p class="muted">This is a prototype confirmation only. No real order, payment, or shipment was created.</p><div class="actions"><button class="accent" onclick="resetAll()">Start again</button><button class="secondary" onclick="go('S6')">Review order</button></div></div></section>
+</main>
+<footer><strong>CSE 463 · Milestone 1 prototype</strong><br>Simulated inventory, delivery, tax, and order processing. Use fictional information. Reset with “Start again” on the confirmation screen or refresh the page.</footer>
+<script>
+let selectedSize=null, bag=false;
+const sizeList=["6","6.5","7","7.5","8","8.5","9","9.5","10","10.5","11","11.5","12","12.5","13","14","15"];
+function go(id){document.querySelectorAll('.state').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);
+if(id==='S5'){document.getElementById('zipError').style.display='block';}
+if(id==='S6'){document.getElementById('reviewName').textContent=document.getElementById('first').value+' '+document.getElementById('last').value;document.getElementById('reviewAddress').textContent=document.getElementById('address').value+', '+document.getElementById('city').value+', AZ '+document.getElementById('zip').value;document.getElementById('reviewEmail').textContent=document.getElementById('email').value;document.getElementById('reviewSize').textContent=selectedSize;}
+if(id==='S7')document.getElementById('doneSize').textContent=selectedSize;
+}
+const sizes=document.getElementById('sizes');
+sizeList.forEach(n=>{let b=document.createElement('button');b.className='size';b.textContent=n;b.onclick=()=>{selectedSize=n;document.querySelectorAll('.size').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('addBtn').disabled=false;document.getElementById('sizeHelp').textContent='Selected: Men’s US '+n+'. You can change this before placing the simulated order.';};sizes.appendChild(b);});
+function addToBag(){if(!selectedSize)return;bag=true;document.getElementById('bagCount').textContent='1';document.getElementById('bagSize').textContent='Men’s US '+selectedSize;go('S4');}
+function validateZip(){let z=document.getElementById('zip').value.trim();if(!/^\d{5}$/.test(z)){document.getElementById('zipError').style.display='block';document.getElementById('zip').focus();return;}document.getElementById('zipError').style.display='none';go('S6');}
+function resetAll(){selectedSize=null;bag=false;document.getElementById('bagCount').textContent='0';document.getElementById('addBtn').disabled=true;document.querySelectorAll('.size').forEach(x=>x.classList.remove('selected'));document.getElementById('zip').value='85';document.getElementById('first').value='Alex';document.getElementById('last').value='Taylor';document.getElementById('email').value='alex@example.com';document.getElementById('address').value='123 Sample Street';document.getElementById('city').value='Tempe';go('S1');}
+const initialState=new URLSearchParams(location.search).get("state"); if(initialState && document.getElementById(initialState)) go(initialState);
+</script></body></html>
